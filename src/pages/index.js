@@ -43,13 +43,13 @@ const IndexPage = () => {
           Trused care built on experience, accuracy, and commitment to community health{' '}
           {/* <span className={styles.gold}>matter design.</span> */}
         </p>
-        <p>
+        {/* <p>
           wear by <span className={styles.gold}>sunspel</span> and{' '}
           <span className={styles.gold}>scotch&soda</span>
-        </p>
+        </p> */}
       </div>
 
-      Collection Container
+      {/* Collection Container */}
       <div className={styles.collectionContainer}>
         {/* <Container size={'large'}>
           <Title name={'New Collection'} />
