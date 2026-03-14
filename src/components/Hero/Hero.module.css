@@ -2,7 +2,7 @@
     width: 100%;
     background-size: cover;
     background-repeat: no-repeat;
-    min-height: 80vh;
+    min-height: 150vh;
 
     display: flex;
     flex-direction: column;
@@ -63,7 +63,7 @@
 
 @media (max-width: 800px) {
     .root {
-        min-height: 50vh;
+        min-height: 150vh;
     }
 
     .title {

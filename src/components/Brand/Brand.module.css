@@ -1,7 +1,30 @@
+.skyPrismLogo {
+    font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00c6fb 0%, #005bea 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.prismAccent {
+    font-family: 'Pacifico', cursive, 'Poppins', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #f7971e 0%, #ffd200 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-left: 6px;
+}
 .root {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     cursor: pointer;
+    margin-left: 30%;
 }
 
 @media (max-width: 800px) {

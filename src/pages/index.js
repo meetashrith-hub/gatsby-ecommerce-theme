@@ -18,8 +18,10 @@ import { Link, navigate } from 'gatsby';
 import { toOptimizedImage } from '../helpers/general';
 
 const IndexPage = () => {
-  const newArrivals = generateMockProductData(3, 'shirt');
-  const blogData = generateMockBlogData(3);
+  const [activeFlip, setActiveFlip] = React.useState(null);
+
+  // const newArrivals = generateMockProductData(3, 'shirt');
+  // const blogData = generateMockBlogData(3);
 
   const goToShop = () => {
     navigate('/shop');
@@ -27,122 +29,116 @@ const IndexPage = () => {
 
   return (
     <Layout disablePaddingBottom>
+
+      {/* Scrolling Images Section */}
+      <div className={styles.scrollingImageSection}>
+        <div className={styles.scrollingImageTrack}>
+          {/* First set */}
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/service1.png')} alt="social 1" />
+            <div className={styles.imageText}>Eye Care</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/service2.png')} alt="social 2" />
+            <div className={styles.imageText}>Dental</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/Health1.jpeg')} alt="social 3" />
+            <div className={styles.imageText}>Body-Checkup</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/Health2.jpeg')} alt="social 1 duplicate" />
+            <div className={styles.imageText}>Body-Checkup</div>
+          </div>
+            <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/Health3.jpeg')} alt="social 1" />
+            <div className={styles.imageText}>Body-Checkup</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/service2.png')} alt="social 2" />
+            <div className={styles.imageText}>Dental</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/banner3.png')} alt="social 3" />
+            <div className={styles.imageText}>Body-Checkup</div>
+          </div>
+          <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/banner1.jpeg')} alt="social 1 duplicate" />
+            <div className={styles.imageText}>Ear care</div>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Container */}
       <Hero
         maxWidth={'500px'}
-        image={'/banner1.jpeg'}
+        image={'/Vision1.png'}
         //title={'Essentials for a cold winter'}
         //subtitle={'Discover Autumn Winter 2021'}
         //ctaText={'shop now'}
         ctaAction={goToShop}
       />
 
-      {/* Message Container */}
-      <div className={styles.messageContainer}>
-        <p>
-          Trused care built on experience, accuracy, and commitment to community health{' '}
-          {/* <span className={styles.gold}>matter design.</span> */}
-        </p>
-        {/* <p>
-          wear by <span className={styles.gold}>sunspel</span> and{' '}
-          <span className={styles.gold}>scotch&soda</span>
-        </p> */}
-      </div>
-
-      {/* Collection Container */}
-      <div className={styles.collectionContainer}>
-        {/* <Container size={'large'}>
-          <Title name={'New Collection'} />
-          <ProductCollectionGrid />
-        </Container> */}
-      </div>
-
-      {/* New Arrivals */}
-      {/* <div className={styles.newArrivalsContainer}>
-        <Container>
-          <Title name={'New Arrivals'} link={'/shop'} textLink={'view all'} />
-          <ProductCardGrid
-            spacing={true}
-            showSlider
-            height={480}
-            columns={3}
-            data={newArrivals}
-          />
-        </Container>
-      </div> */}
-
-      {/* Highlight  */}
-      {/* <div className={styles.highlightContainer}>
-        <Container size={'large'} fullMobile>
-          <Highlight
-            image={'/highlight.png'}
-            altImage={'highlight image'}
-            miniImage={'/highlightmin.png'}
-            miniImageAlt={'mini highlight image'}
-            title={'Luxury Knitwear'}
-            description={`This soft lambswool jumper is knitted in Scotland, using yarn from one of the world's oldest spinners based in Fife`}
-            textLink={'shop now'}
-            link={'/shop'}
-          />
-        </Container>
-      </div> */}
-
-      {/* Promotion */}
-      {/* <div className={styles.promotionContainer}>
-        <Hero image={toOptimizedImage('/banner2.png')} title={`-50% off \n All Essentials`} />
-        <div className={styles.linkContainers}>
-          <Link to={'/shop'}>WOMAN</Link>
-          <Link to={'/shop'}>MAN</Link>
-        </div>
-      </div> */}
-
-      {/* Quote */}
-      {/* <Quote
-        bgColor={'var(--standard-light-grey)'}
-        title={'about Sydney'}
-        quote={
-          '“We believe in two things: the pursuit of quality in everything we do, and looking after one another. Everything else should take care of itself.”'
-        }
-      /> */}
-
-      {/* Blog Grid */}
-      {/* <div className={styles.blogsContainer}>
-        <Container size={'large'}>
-          <Title name={'Journal'} subtitle={'Notes on life and style'} />
-          <BlogPreviewGrid data={blogData} />
-        </Container>
-      </div> */}
-
-      {/* Promotion */}
-      {/* <div className={styles.sustainableContainer}>
-        <Hero
-          image={toOptimizedImage('/banner3.png')}
-          title={'We are Sustainable'}
-          subtitle={
-            'From caring for our land to supporting our people, discover the steps we’re taking to do more for the world around us.'
+      {/* Flip Widgets Section */}
+      <div className={styles.flipWidgetSection}>
+        <FlipCard
+          key={1}
+          front="Eye Screening"
+          isFlipped={activeFlip === 1}
+          onToggle={() => setActiveFlip(activeFlip === 1 ? null : 1)}
+          back={
+            <>
+              <div>• Vision test</div>
+              <div>• Computer vision syndrome check</div>
+            </>
           }
-          ctaText={'read more'}
-          maxWidth={'660px'}
-          ctaStyle={styles.ctaCustomButton}
+        />
+        <FlipCard
+          key={2}
+          front="Dental Screening"
+          isFlipped={activeFlip === 2}
+          onToggle={() => setActiveFlip(activeFlip === 2 ? null : 2)}
+          back={
+            <>
+              <div>• Oral health examination</div>
+              <div>• Gum and cavity check</div>
+            </>
+          }
+        />
+        <FlipCard
+          key={3}
+          front="Basic Health Screening"
+          isFlipped={activeFlip === 3}
+          onToggle={() => setActiveFlip(activeFlip === 3 ? null : 3)}
+          back={
+            <>
+              <div>• Blood sugar screening</div>
+              <div>• BMI measurement</div>
+              <div>• General health consultation</div>
+            </>
+          }
         />
       </div>
 
-      {/* Social Media */}
-      {/* <div className={styles.socialContainer}>
-        <Title
-          name={'Styled by You'}
-          subtitle={'Tag @sydney to be featured.'}
-        />
-        <div className={styles.socialContentGrid}>
-          <img src={toOptimizedImage(`/social/socialMedia1.png`)} alt={'social media 1'} />
-          <img src={toOptimizedImage(`/social/socialMedia2.png`)} alt={'social media 2'} />
-          <img src={toOptimizedImage(`/social/socialMedia3.png`)} alt={'social media 3'} />
-          <img src={toOptimizedImage(`/social/socialMedia4.png`)} alt={'social media 4'} />
-        </div>
-      </div> */} 
-      <AttributeGrid />
     </Layout>
   );
-};
+}
+
+function FlipCard({ front, back, isFlipped, onToggle }) {
+  return (
+    <div
+      className={isFlipped ? styles.flipCard + ' ' + styles.flipped : styles.flipCard}
+      onClick={onToggle}
+      tabIndex={0}
+      role="button"
+      aria-pressed={isFlipped}
+    >
+      <div className={styles.flipCardInner}>
+        <div className={styles.flipCardFront}>{front}</div>
+        <div className={styles.flipCardBack}>{back}</div>
+      </div>
+    </div>
+  );
+}
 
 export default IndexPage;
