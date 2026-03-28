@@ -35,49 +35,55 @@ const IndexPage = () => {
         <div className={styles.scrollingImageTrack}>
           {/* First set */}
           <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/service1.png')} alt="social 1" />
+            <img src={toOptimizedImage('/Eye1.jpeg')} alt="social 1" />
             <div className={styles.imageText}>Eye Care</div>
           </div>
           <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/service2.png')} alt="social 2" />
+            <img src={toOptimizedImage('/Dental1.jpeg')} alt="social 2" />
             <div className={styles.imageText}>Dental</div>
           </div>
           <div className={styles.scrollingImageItem}>
             <img src={toOptimizedImage('/Health1.jpeg')} alt="social 3" />
             <div className={styles.imageText}>Body-Checkup</div>
+            </div>
+                <div className={styles.scrollingImageItem}>
+            <img src={toOptimizedImage('/Eye1.jpeg')} alt="social 1" />
+            <div className={styles.imageText}>Eye Care</div>
           </div>
           <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/Health2.jpeg')} alt="social 1 duplicate" />
-            <div className={styles.imageText}>Body-Checkup</div>
-          </div>
-            <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/Health3.jpeg')} alt="social 1" />
-            <div className={styles.imageText}>Body-Checkup</div>
-          </div>
-          <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/service2.png')} alt="social 2" />
+            <img src={toOptimizedImage('/Dental1.jpeg')} alt="social 2" />
             <div className={styles.imageText}>Dental</div>
           </div>
           <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/banner3.png')} alt="social 3" />
+            <img src={toOptimizedImage('/Health1.jpeg')} alt="social 3" />
             <div className={styles.imageText}>Body-Checkup</div>
-          </div>
-          <div className={styles.scrollingImageItem}>
-            <img src={toOptimizedImage('/banner1.jpeg')} alt="social 1 duplicate" />
-            <div className={styles.imageText}>Ear care</div>
-          </div>
+            </div>
         </div>
+        
       </div>
-
+<div className="w-full flex justify-center p-4">
+      {/* The 'Surgical Container': 
+         - Mobile: 90% width so the eye/health icons are clear.
+         - Web (md and up): 30% width to stay professional and aligned.
+      */}
+      <div className="w-[90%] md:w-[30%] transition-all duration-300 ease-in-out">
+        <Hero
+             image={'/Vision2.jpg'}
+          /* Force-applying styles via the style prop to bypass 
+             any internal component 'silos' 
+          */
+        />
+      </div>
+    </div>
       {/* Hero Container */}
-      <Hero
-        maxWidth={'500px'}
-        image={'/Vision1.png'}
+      {/* <Hero
+        className="w-full max-w-xs md:max-w-sm lg:max-w-[40%] h-auto rounded-lg shadow-xl"
+        image={'/Health1.jpeg'}
         //title={'Essentials for a cold winter'}
         //subtitle={'Discover Autumn Winter 2021'}
         //ctaText={'shop now'}
         ctaAction={goToShop}
-      />
+      /> */}
 
       {/* Flip Widgets Section */}
       <div className={styles.flipWidgetSection}>

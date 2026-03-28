@@ -30,7 +30,7 @@
 
 .scrollingImageTrack {
     display: flex;
-    animation: scrollImages 20s linear infinite;
+    animation: scrollImages 40s linear infinite;
 }
 
 @keyframes scrollImages {
